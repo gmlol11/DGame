@@ -1,0 +1,156 @@
+.dungeon-scene {
+  --map-brass: #d0a66b;
+  --map-line: #524960;
+  --map-edge: #302a40;
+  width: 100%;
+  min-width: 0;
+  border: 2px solid #655b73;
+  background: #282435;
+  color: #f1e8d9;
+  box-shadow: 2px 3px #141220;
+}
+
+.dungeon-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 1vw, 14px);
+  background: var(--map-edge);
+  box-shadow: inset 2px 2px #51495f, inset -2px -2px #1a1928;
+}
+
+.dungeon-caps {
+  position: absolute;
+  inset: 3px;
+  pointer-events: none;
+}
+
+.dungeon-caps::before, .dungeon-caps::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border-top: 3px solid var(--map-brass);
+}
+
+.dungeon-caps::before { left: 0; border-left: 3px solid var(--map-brass); }
+.dungeon-caps::after { right: 0; border-right: 3px solid var(--map-brass); }
+.dungeon-caps-bottom { transform: rotate(180deg); }
+
+.dungeon-stage canvas {
+  display: block;
+  width: 100%;
+  max-width: 660px;
+  height: auto;
+  aspect-ratio: 12 / 10;
+  box-shadow: 0 0 0 2px #141220;
+  image-rendering: pixelated;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.dungeon-controls {
+  padding: 0.85rem clamp(0.6rem, 2vw, 1.25rem) 0.55rem;
+  border-top: 2px solid var(--map-line);
+  text-align: center;
+}
+
+.dungeon-guidance {
+  margin: 0 auto;
+  max-width: 44ch;
+  color: #ece7df;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.dungeon-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 1.25rem;
+  margin-top: 0.15rem;
+}
+
+.dungeon-keyboard {
+  color: #c1b8c7;
+  font-size: 0.78rem;
+}
+
+.dungeon-keyboard kbd {
+  display: inline-block;
+  padding: 0.05rem 0.3rem;
+  border: 1px solid #665b75;
+  border-bottom-width: 2px;
+  background: var(--map-edge);
+  color: #ece7df;
+  font: .76rem/1.4 var(--font-mono, monospace);
+}
+
+.dungeon-pad-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0 0.5rem;
+  color: #edc887;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dungeon-pad-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.dungeon-pad:not([hidden]) {
+  display: grid;
+  width: max-content;
+  margin: 0 auto 0.45rem;
+  grid-template-columns: repeat(3, 48px);
+  gap: 5px;
+}
+
+.dungeon-pad button {
+  display: grid;
+  height: 48px;
+  place-items: center;
+  border: 1px solid #786d83;
+  box-shadow: inset 0 -3px #2b2637;
+  background: #41384e;
+  color: #f7eedc;
+  font: 600 1.4rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dungeon-pad button:first-child {
+  grid-column: 2;
+}
+
+.dungeon-pad button:nth-child(2) {
+  grid-column: 1;
+}
+
+.dungeon-pad button:active {
+  border-color: #edc887;
+  background: #524355;
+  box-shadow: inset 0 2px #2b2637;
+}
+
+.dungeon-scene :focus-visible {
+  outline: 2px solid #f0ca87;
+  outline-offset: 2px;
+}
+
+.dungeon-stage canvas:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .dungeon-keyboard { display: none; }
+}
