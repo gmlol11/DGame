@@ -2,6 +2,7 @@
 
 Веб-RPG для обучения программированию на Python и техническому английскому для детей 10–12 лет (5 класс) в сеттинге Hi-Bit техно-фэнтези. Адаптирована под **ноутбук** (клавиатура/мышь) и **планшет** (сенсорная навигация, D-pad, кнопки `±`, обёртка кавычек `"…"`).
 
+> **Игра онлайн (GitHub Pages):** **[https://gmlol11.github.io/DGame/](https://gmlol11.github.io/DGame/)** (репозиторий `gmlol11/DGame`)  
 > **Для ревью и масштабирования:** полная сводка архитектуры собрана в **[CODEX_REVIEW.md](./CODEX_REVIEW.md)**, а структурированный поэтапный план работ (Этапы 0–4) — в **[SCALING_PLAN.md](./SCALING_PLAN.md)**.
 
 ## Быстрый запуск
@@ -10,13 +11,14 @@
 
 ```bash
 npm install
-npm run dev        # локальный dev-сервер (http://localhost:5173)
+npm run dev          # локальный dev-сервер (http://localhost:5173)
 npm run dev -- --host  # для открытия с планшета в локальной сети
-npm test           # автотесты симуляции, интерпретатора Python и продуктов (Vitest)
-npm run build      # проверка типов tsc -b + продакшн-сборка в dist/ и dist/DGame.html
-npm run test:e2e   # сквозная Playwright-проверка (file:// dist/DGame.html + 390x844..1440x900)
-npm run start:ai   # (опционально) локальный серверный AI-прокси /api/ai/* на порт 8787
-npm run preview    # предпросмотр собранного бандла dist/
+npm test             # автотесты симуляции, интерпретатора Python и продуктов (Vitest)
+npm run build        # проверка типов tsc -b + продакшн-сборка в dist/ и dist/DGame.html
+npm run test:e2e     # сквозная Playwright-проверка (file:// dist/DGame.html + 390x844..1440x900)
+npm run deploy:pages # пересборка и публикация dist/ на ветку gh-pages (GitHub Pages)
+npm run start:ai     # (опционально) локальный серверный AI-прокси /api/ai/* на порт 8787
+npm run preview      # предпросмотр собранного бандла dist/
 ```
 
 ## Управление
